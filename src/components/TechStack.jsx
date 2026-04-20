@@ -1,9 +1,23 @@
-import React from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Autoplay } from 'swiper/modules';
 import 'swiper/css';
 
 const TechStack = () => {
+  const swiperContainerRef = useRef(null);
+  const [beamX, setBeamX] = useState(50);
+  const [beamVisible, setBeamVisible] = useState(false);
+
+  const handleMouseMove = useCallback((e) => {
+    const rect = swiperContainerRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    setBeamX(x);
+    setBeamVisible(true);
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setBeamVisible(false);
+  }, []);
   const technologies = [
     { name: "React", type: "Frontend", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
     { name: "Node.js", type: "Backend", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg" },
@@ -39,13 +53,34 @@ const TechStack = () => {
       </div>
 
       {/* Infinite Scroll Marquee Container (Swiper) */}
-      <div className="reveal reveal-delay-1" style={{
-        position: 'relative',
-        width: '100%',
-        padding: '2rem 0',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-        maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)'
-      }}>
+      <div
+        ref={swiperContainerRef}
+        className="reveal reveal-delay-1"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={{
+          position: 'relative',
+          width: '100%',
+          padding: '2rem 0',
+          WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+          maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)'
+        }}
+      >
+        {/* Vertical light beam following cursor */}
+        <div style={{
+          position: 'absolute',
+          top: 0,
+          left: `${beamX}%`,
+          transform: 'translateX(-50%)',
+          width: '120px',
+          height: '100%',
+          background: 'linear-gradient(180deg, transparent 0%, rgba(0, 112, 243, 0.15) 30%, rgba(56, 189, 248, 0.2) 50%, rgba(0, 112, 243, 0.15) 70%, transparent 100%)',
+          filter: 'blur(15px)',
+          opacity: beamVisible ? 1 : 0,
+          transition: 'opacity 0.3s ease, left 0.08s linear',
+          pointerEvents: 'none',
+          zIndex: 1
+        }}></div>
         
         <Swiper
           modules={[Autoplay]}
@@ -80,7 +115,7 @@ const TechStack = () => {
               >
                 <img 
                   src={tech.icon} 
-                  alt={tech.name} 
+                  alt={`${tech.name} logo - ${tech.type}`} 
                   style={{ 
                     width: '48px', 
                     height: '48px', 

@@ -18,8 +18,9 @@ const ProcessorBackground = () => {
     };
 
     const handleMouseMove = (event) => {
-      mouse.x = event.clientX;
-      mouse.y = event.clientY;
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = event.clientX - rect.left;
+      mouse.y = event.clientY - rect.top;
     };
 
     const handleMouseOut = () => {
@@ -42,8 +43,9 @@ const ProcessorBackground = () => {
     };
 
     const resizeCanvas = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const parent = canvas.parentElement;
+      canvas.width = parent ? parent.offsetWidth : window.innerWidth;
+      canvas.height = parent ? parent.offsetHeight : window.innerHeight;
       init();
     };
 
@@ -183,8 +185,9 @@ const ProcessorBackground = () => {
     };
 
     // Initialize
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const parent = canvas.parentElement;
+    canvas.width = parent ? parent.offsetWidth : window.innerWidth;
+    canvas.height = parent ? parent.offsetHeight : window.innerHeight;
     init();
     animate();
 
@@ -200,15 +203,16 @@ const ProcessorBackground = () => {
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       style={{
-        position: 'fixed',
+        position: 'absolute',
         top: 0,
         left: 0,
-        width: '100vw',
-        height: '100vh',
-        zIndex: -1,
-        background: '#000', // Deep black base
-        pointerEvents: 'none' // allow clicks to pass through
+        width: '100%',
+        height: '100%',
+        zIndex: 0,
+        background: '#000',
+        pointerEvents: 'none'
       }}
     />
   );

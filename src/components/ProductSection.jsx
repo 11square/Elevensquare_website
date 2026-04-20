@@ -1,9 +1,43 @@
-import React from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 
 const ProductSection = () => {
+  const sectionRef = useRef(null);
+  const [glow, setGlow] = useState({ x: 50, y: 50, visible: false });
+
+  const handleMouseMove = useCallback((e) => {
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setGlow({ x, y, visible: true });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setGlow((prev) => ({ ...prev, visible: false }));
+  }, []);
+
   return (
-    <section className="section" style={{ backgroundColor: 'transparent', padding: '8rem 0' }}>
-      <div className="container">
+    <section
+      ref={sectionRef}
+      className="section"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={{ backgroundColor: 'transparent', padding: '8rem 0', position: 'relative', overflow: 'hidden' }}
+      aria-label="Product showcase"
+    >
+      {/* Cursor-following glow */}
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: 0,
+        opacity: glow.visible ? 1 : 0,
+        transition: 'opacity 0.4s ease',
+        background: `radial-gradient(400px circle at ${glow.x}% ${glow.y}%, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0.05) 40%, transparent 70%)`
+      }}></div>
+      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <div className="grid grid-cols-2 gap-lg items-center" style={{ marginBottom: '6rem' }}>
           
           {/* Left Text */}
@@ -38,126 +72,173 @@ const ProductSection = () => {
             </ul>
           </div>
           
-          {/* Right Radar Animation (Ship Console Style) */}
-          <div className="reveal reveal-delay-2" style={{ 
-            display: 'flex', 
-            justifyContent: 'center', 
-            alignItems: 'center', 
-            position: 'relative',
-            height: '400px'
-          }}>
-            {/* Console Frame */}
+          {/* Right: HUD-style Grid Radar */}
+          <div
+            className="reveal reveal-delay-2"
+            style={{ 
+              display: 'flex', 
+              justifyContent: 'center', 
+              alignItems: 'center', 
+              position: 'relative',
+              height: '450px'
+            }}
+          >
+            {/* Main HUD Frame */}
             <div style={{
               width: '100%',
-              maxWidth: '450px',
+              maxWidth: '420px',
               aspectRatio: '1/1',
-              backgroundColor: '#0a0a0f',
-              borderRadius: '50%',
-              border: '4px solid #1a1a24',
-              boxShadow: '0 20px 50px rgba(0,0,0,0.8), inset 0 0 40px rgba(16, 185, 129, 0.1)',
+              backgroundColor: '#060610',
+              borderRadius: '16px',
+              border: '1px solid rgba(0, 112, 243, 0.3)',
+              boxShadow: '0 0 60px rgba(0, 112, 243, 0.08), inset 0 0 40px rgba(0, 112, 243, 0.05)',
               position: 'relative',
               overflow: 'hidden',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              
-              {/* Outer Glow */}
-              <div style={{
-                position: 'absolute',
-                width: '100%',
-                height: '100%',
-                borderRadius: '50%',
-                boxShadow: 'inset 0 0 60px rgba(16, 185, 129, 0.2)',
-                zIndex: 1
-              }}></div>
 
-              {/* Grid / Rings */}
-              {[100, 75, 50, 25].map((size, i) => (
-                <div key={i} style={{
+              {/* Scan grid lines — horizontal */}
+              {[20, 40, 60, 80].map((p, i) => (
+                <div key={`h${i}`} style={{
                   position: 'absolute',
-                  width: `${size}%`,
-                  height: `${size}%`,
-                  borderRadius: '50%',
-                  border: i % 2 === 0 ? '1px solid rgba(16, 185, 129, 0.3)' : '1px dashed rgba(16, 185, 129, 0.2)',
-                  zIndex: 2
+                  top: `${p}%`,
+                  left: 0,
+                  width: '100%',
+                  height: '1px',
+                  backgroundColor: 'rgba(0, 112, 243, 0.1)',
+                  zIndex: 1
+                }}></div>
+              ))}
+              {/* Scan grid lines — vertical */}
+              {[20, 40, 60, 80].map((p, i) => (
+                <div key={`v${i}`} style={{
+                  position: 'absolute',
+                  left: `${p}%`,
+                  top: 0,
+                  height: '100%',
+                  width: '1px',
+                  backgroundColor: 'rgba(0, 112, 243, 0.1)',
+                  zIndex: 1
                 }}></div>
               ))}
 
-              {/* Crosshairs */}
-              <div style={{ position: 'absolute', width: '100%', height: '1px', backgroundColor: 'rgba(16, 185, 129, 0.3)', zIndex: 2 }}></div>
-              <div style={{ position: 'absolute', height: '100%', width: '1px', backgroundColor: 'rgba(16, 185, 129, 0.3)', zIndex: 2 }}></div>
-
-              {/* Sweeping Radar Beam */}
-              <div className="animate-radar-spin" style={{
+              {/* Scanning horizontal beam */}
+              <div className="animate-scan-beam" style={{
                 position: 'absolute',
-                width: '50%',
-                height: '50%',
-                bottom: '50%',
-                left: '50%',
-                transformOrigin: 'bottom left',
-                background: 'conic-gradient(from 0deg, rgba(16, 185, 129, 0) 0deg, rgba(16, 185, 129, 0.1) 70deg, rgba(16, 185, 129, 0.8) 90deg)',
-                borderRight: '2px solid rgba(16, 185, 129, 0.9)',
-                zIndex: 3,
-                borderRadius: '0 100% 0 0'
+                left: 0,
+                width: '100%',
+                height: '2px',
+                background: 'linear-gradient(90deg, transparent 0%, rgba(0, 112, 243, 0.8) 50%, transparent 100%)',
+                boxShadow: '0 0 20px rgba(0, 112, 243, 0.5), 0 0 60px rgba(0, 112, 243, 0.2)',
+                zIndex: 5
               }}></div>
 
-              {/* Radar Blips (Targets) */}
+              {/* Pulsing center reticle */}
+              <div style={{
+                position: 'absolute',
+                width: '80px',
+                height: '80px',
+                border: '1px solid rgba(0, 112, 243, 0.4)',
+                borderRadius: '50%',
+                zIndex: 2,
+                animation: 'pulse-ring 3s ease-in-out infinite'
+              }}></div>
+              <div style={{
+                position: 'absolute',
+                width: '40px',
+                height: '40px',
+                border: '1px solid rgba(0, 112, 243, 0.6)',
+                borderRadius: '50%',
+                zIndex: 2,
+                animation: 'pulse-ring 3s ease-in-out infinite 0.5s'
+              }}></div>
+              {/* Center crosshair */}
+              <div style={{ position: 'absolute', width: '20px', height: '1px', backgroundColor: 'rgba(0, 112, 243, 0.6)', zIndex: 3 }}></div>
+              <div style={{ position: 'absolute', width: '1px', height: '20px', backgroundColor: 'rgba(0, 112, 243, 0.6)', zIndex: 3 }}></div>
+
+              {/* Tracked nodes */}
               {[
-                { top: '30%', left: '60%', delay: '0.5s', color: '#10b981' }, // Friendly
-                { top: '65%', left: '25%', delay: '2.1s', color: '#10b981' }, // Friendly
-                { top: '20%', left: '35%', delay: '3.8s', color: '#ef4444' }  // Threat/Alert
-              ].map((blip, i) => (
+                { top: '25%', left: '30%', label: 'NODE-01', status: 'ACTIVE', color: '#10b981' },
+                { top: '55%', left: '70%', label: 'NODE-02', status: 'ACTIVE', color: '#10b981' },
+                { top: '70%', left: '25%', label: 'NODE-03', status: 'ALERT', color: '#f59e0b' },
+                { top: '35%', left: '75%', label: 'NODE-04', status: 'DOWN', color: '#ef4444' }
+              ].map((node, i) => (
                 <div key={i} style={{
                   position: 'absolute',
-                  top: blip.top,
-                  left: blip.left,
-                  zIndex: 4
+                  top: node.top,
+                  left: node.left,
+                  zIndex: 4,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center'
                 }}>
-                  {/* Blip Dot */}
+                  {/* Ping ring */}
                   <div style={{
-                    width: '6px',
-                    height: '6px',
-                    backgroundColor: blip.color,
+                    width: '28px',
+                    height: '28px',
                     borderRadius: '50%',
+                    border: `1px solid ${node.color}`,
+                    opacity: 0.4,
                     position: 'absolute',
-                    top: '-3px',
-                    left: '-3px',
-                    animation: `radar-blip 4s ease-out infinite`,
-                    animationDelay: blip.delay
+                    top: '-10px',
+                    left: '-10px',
+                    animation: `node-ping 2.5s ease-out infinite ${i * 0.6}s`
                   }}></div>
-                  {/* Blip Trail/Glow */}
+                  {/* Dot */}
                   <div style={{
-                    width: '16px',
-                    height: '16px',
-                    border: `1px solid ${blip.color}`,
+                    width: '8px',
+                    height: '8px',
+                    backgroundColor: node.color,
                     borderRadius: '50%',
-                    position: 'absolute',
-                    top: '-8px',
-                    left: '-8px',
-                    animation: `radar-blip 4s ease-out infinite`,
-                    animationDelay: blip.delay
+                    boxShadow: `0 0 10px ${node.color}`,
+                    animation: `node-blink 2s ease-in-out infinite ${i * 0.3}s`
                   }}></div>
+                  {/* Label */}
+                  <div style={{
+                    marginTop: '6px',
+                    fontSize: '8px',
+                    fontFamily: 'monospace',
+                    color: node.color,
+                    letterSpacing: '0.05em',
+                    opacity: 0.8,
+                    whiteSpace: 'nowrap'
+                  }}>
+                    {node.label}
+                  </div>
                 </div>
               ))}
 
-              {/* Center Node */}
-              <div style={{
-                position: 'absolute',
-                width: '12px',
-                height: '12px',
-                backgroundColor: '#10b981',
-                borderRadius: '50%',
-                zIndex: 5,
-                boxShadow: '0 0 15px #10b981'
-              }}></div>
-              
-              {/* Corner UI Elements to sell the "console" look */}
-              <div style={{ position: 'absolute', top: '15px', left: '20px', color: 'rgba(16, 185, 129, 0.6)', fontSize: '10px', fontFamily: 'monospace', zIndex: 10 }}>
-                SYS.TRACKING<br/>ONLINE
+              {/* Corner brackets */}
+              {[
+                { top: '8px', left: '8px', borderTop: '2px solid rgba(0, 112, 243, 0.5)', borderLeft: '2px solid rgba(0, 112, 243, 0.5)' },
+                { top: '8px', right: '8px', borderTop: '2px solid rgba(0, 112, 243, 0.5)', borderRight: '2px solid rgba(0, 112, 243, 0.5)' },
+                { bottom: '8px', left: '8px', borderBottom: '2px solid rgba(0, 112, 243, 0.5)', borderLeft: '2px solid rgba(0, 112, 243, 0.5)' },
+                { bottom: '8px', right: '8px', borderBottom: '2px solid rgba(0, 112, 243, 0.5)', borderRight: '2px solid rgba(0, 112, 243, 0.5)' }
+              ].map((corner, i) => (
+                <div key={`c${i}`} style={{
+                  position: 'absolute',
+                  width: '20px',
+                  height: '20px',
+                  zIndex: 6,
+                  ...corner
+                }}></div>
+              ))}
+
+              {/* HUD text overlays */}
+              <div style={{ position: 'absolute', top: '12px', left: '36px', color: 'rgba(0, 112, 243, 0.5)', fontSize: '9px', fontFamily: 'monospace', zIndex: 10, letterSpacing: '0.1em' }}>
+                OPS.MONITOR v3.2
               </div>
-              <div style={{ position: 'absolute', bottom: '15px', right: '20px', color: 'rgba(16, 185, 129, 0.6)', fontSize: '10px', fontFamily: 'monospace', zIndex: 10, textAlign: 'right' }}>
-                RADAR: 360<br/>FREQ: 124.8
+              <div style={{ position: 'absolute', top: '12px', right: '36px', color: 'rgba(0, 112, 243, 0.5)', fontSize: '9px', fontFamily: 'monospace', zIndex: 10, textAlign: 'right', letterSpacing: '0.1em' }}>
+                LIVE
+                <span style={{ display: 'inline-block', width: '5px', height: '5px', backgroundColor: '#10b981', borderRadius: '50%', marginLeft: '4px', verticalAlign: 'middle', animation: 'node-blink 1.5s ease-in-out infinite' }}></span>
+              </div>
+              <div style={{ position: 'absolute', bottom: '12px', left: '36px', color: 'rgba(0, 112, 243, 0.4)', fontSize: '8px', fontFamily: 'monospace', zIndex: 10, letterSpacing: '0.1em' }}>
+                NODES: 4 &nbsp;|&nbsp; UPTIME: 99.7%
+              </div>
+              <div style={{ position: 'absolute', bottom: '12px', right: '36px', color: 'rgba(0, 112, 243, 0.4)', fontSize: '8px', fontFamily: 'monospace', zIndex: 10, textAlign: 'right', letterSpacing: '0.1em' }}>
+                LAT 13.08 &nbsp; LNG 80.27
               </div>
 
             </div>

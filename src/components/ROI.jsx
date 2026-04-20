@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 const AnimatedCounter = ({ end, prefix = '', suffix = '' }) => {
   const [count, setCount] = useState(0);
@@ -51,6 +51,20 @@ const AnimatedCounter = ({ end, prefix = '', suffix = '' }) => {
 };
 
 const ROI = () => {
+  const sectionRef = useRef(null);
+  const [glowPos, setGlowPos] = useState({ x: 50, y: 50, visible: false });
+
+  const handleMouseMove = useCallback((e) => {
+    const rect = sectionRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    setGlowPos({ x, y, visible: true });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setGlowPos((prev) => ({ ...prev, visible: false }));
+  }, []);
+
   const metrics = [
     {
       end: 200,
@@ -73,8 +87,28 @@ const ROI = () => {
   ];
 
   return (
-    <section className="section" style={{ backgroundColor: 'transparent', padding: '10rem 0', position: 'relative', overflow: 'hidden' }}>
+    <section
+      ref={sectionRef}
+      className="section"
+      style={{ backgroundColor: 'transparent', padding: '10rem 0', position: 'relative', overflow: 'hidden' }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       
+      {/* Cursor-following color-shifting glow */}
+      <div style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
+        pointerEvents: 'none',
+        zIndex: 0,
+        opacity: glowPos.visible ? 0.7 : 0,
+        transition: 'opacity 0.4s ease',
+        background: `radial-gradient(600px circle at ${glowPos.x}% ${glowPos.y}%, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.1) 30%, transparent 70%)`
+      }}></div>
+
       {/* Background Orbs for Glassmorphism to catch */}
       <div style={{
         position: 'absolute',
