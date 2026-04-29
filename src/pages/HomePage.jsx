@@ -8,7 +8,7 @@ import Services from '../components/Services';
 import ProductSection from '../components/ProductSection';
 import HowItWorks from '../components/HowItWorks';
 import FinalCTA from '../components/FinalCTA';
-import Footer from '../components/Footer';
+import Footer from '../components/SiteFooter';
 
 const HomePage = () => {
   useEffect(() => {

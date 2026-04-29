@@ -4,6 +4,7 @@ const ContactForm = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
   const sectionRef = useRef(null);
   const [glow, setGlow] = useState({ x: 50, y: 50, visible: false });
 
@@ -22,16 +23,36 @@ const ContactForm = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setError('');
 
-    // Simulate form submission (replace with actual API endpoint)
-    setTimeout(() => {
-      setSubmitting(false);
+    try {
+      const res = await fetch('https://formsubmit.co/ajax/elevensquareinfotech@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone || 'Not provided',
+          message: formData.message,
+          _subject: `New enquiry from ${formData.name} — ElevenSquare website`,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === 'false') {
+        throw new Error(data.message || 'Submission failed');
+      }
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', message: '' });
-    }, 1000);
+    } catch (err) {
+      setError(err.message || 'Could not send your message. Please try again or email us directly at elevensquareinfotech@gmail.com.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -40,7 +61,7 @@ const ContactForm = () => {
       id="contact"
       onMouseMove={handleGlowMove}
       onMouseLeave={handleGlowLeave}
-      style={{ padding: '8rem 0', backgroundColor: 'transparent', color: '#fff', position: 'relative', overflow: 'hidden' }}
+      style={{ padding: '3rem 0 5rem', backgroundColor: 'transparent', color: '#fff', position: 'relative', overflow: 'hidden' }}
     >
       {/* Cursor-following glow */}
       <div style={{
@@ -56,7 +77,7 @@ const ContactForm = () => {
         background: `radial-gradient(400px circle at ${glow.x}% ${glow.y}%, rgba(99, 102, 241, 0.12) 0%, transparent 70%)`
       }}></div>
       <div className="container" style={{ maxWidth: '800px', position: 'relative', zIndex: 1 }}>
-        <div className="text-center" style={{ marginBottom: '4rem' }}>
+        <div className="text-center" style={{ marginBottom: '2.5rem' }}>
           <div style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -67,7 +88,7 @@ const ContactForm = () => {
             borderRadius: '2rem',
             fontSize: '0.875rem',
             fontWeight: 500,
-            marginBottom: '2rem'
+            marginBottom: '1.25rem'
           }}>
             <span style={{ color: '#0070f3' }}>💬</span> Get In Touch
           </div>
@@ -194,6 +215,11 @@ const ContactForm = () => {
                   rows={5}
                 />
               </div>
+              {error && (
+                <div style={{ padding: '0.85rem 1rem', background: 'rgba(239,68,68,0.10)', border: '1px solid rgba(239,68,68,0.35)', borderRadius: '10px', color: '#fecaca', fontSize: '0.9rem' }}>
+                  {error}
+                </div>
+              )}
               <button
                 type="submit"
                 disabled={submitting}

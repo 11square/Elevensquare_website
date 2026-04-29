@@ -27,8 +27,8 @@ const Footer = () => {
             <h4 style={{ marginBottom: '1rem', color: '#fff' }}>Contact</h4>
             <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--color-text-muted)' }}>
               <li><a href="mailto:hello@elevensquare.com" style={{ transition: 'color 0.2s' }}>hello@elevensquare.com</a></li>
-              <li><a href="tel:+919999999999" style={{ transition: 'color 0.2s' }}>+91 99999 99999</a></li>
-              <li><a href="https://wa.me/919999999999?text=Hi%20Elevensquare%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', transition: 'opacity 0.2s' }}>WhatsApp Us</a></li>
+              <li><a href="tel:+918610713197" style={{ transition: 'color 0.2s' }}>+91 86107 13197</a></li>
+              <li><a href="https://wa.me/918610713197?text=Hi%20Elevensquare%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', transition: 'opacity 0.2s' }}>WhatsApp Us</a></li>
             </ul>
           </div>
         </div>
