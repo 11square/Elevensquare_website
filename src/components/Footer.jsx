@@ -3,37 +3,63 @@ import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
-    <footer style={{ backgroundColor: '#0f172a', padding: '4rem 0', borderTop: '1px solid rgba(255,255,255,0.05)' }} role="contentinfo">
-      <div className="container grid grid-cols-2 gap-lg">
+    <footer className="site-footer" role="contentinfo">
+      <div className="container footer-grid">
         <div>
-          <div style={{ fontSize: '1.5rem', fontWeight: 800, color: '#f8fafc', marginBottom: '1rem' }}>
-            Elevensquare<span className="text-accent">.</span>
+          <div style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-text)', marginBottom: '1rem', letterSpacing: '-0.04em' }}>
+            ELEVENSQUARE<span className="text-accent">.</span>
           </div>
-          <p style={{ color: 'var(--color-text-muted)', maxWidth: '300px' }}>
-            Elevensquare Infotech Private Limited. Custom software and AI systems that automate operations.
+          <p style={{ color: 'var(--color-text-muted)', maxWidth: '340px', fontSize: '0.95rem', lineHeight: 1.7 }}>
+            Elevensquare Infotech Private Limited builds operations software —
+            MES Pro for manufacturers and ARC Pro for interior design and
+            architecture firms — with implementation, training, and support included.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '4rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
-          <div>
-            <h4 style={{ marginBottom: '1rem', color: '#fff' }}>Quick Links</h4>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--color-text-muted)' }}>
-              <li><a href="#problem" style={{ transition: 'color 0.2s' }}>The Problem</a></li>
-              <li><a href="#solution">Solutions</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><Link to="/contact">Contact</Link></li>
-            </ul>
-          </div>
-          <div>
-            <h4 style={{ marginBottom: '1rem', color: '#fff' }}>Contact</h4>
-            <ul style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', color: 'var(--color-text-muted)' }}>
-              <li><a href="mailto:hello@elevensquare.com" style={{ transition: 'color 0.2s' }}>hello@elevensquare.com</a></li>
-              <li><a href="tel:+919999999999" style={{ transition: 'color 0.2s' }}>+91 99999 99999</a></li>
-              <li><a href="https://wa.me/919999999999?text=Hi%20Elevensquare%2C%20I%27m%20interested%20in%20your%20services" target="_blank" rel="noopener noreferrer" style={{ color: '#25D366', transition: 'opacity 0.2s' }}>WhatsApp Us</a></li>
-            </ul>
-          </div>
+
+        <div>
+          <h4>Products</h4>
+          <ul>
+            <li><Link to="/products">All Products</Link></li>
+            <li><Link to="/products/mes-pro">MES Pro</Link></li>
+            <li><Link to="/products/arc-pro">ARC Pro</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="/#about">About Us</a></li>
+            <li><a href="/#services">Services</a></li>
+            <li><a href="/#process">How We Work</a></li>
+            <li><Link to="/contact">Contact</Link></li>
+            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Get in Touch</h4>
+          <ul>
+            <li>
+              <a href="mailto:elevensquareinfotech@gmail.com">elevensquareinfotech@gmail.com</a>
+            </li>
+            <li>
+              <a href="tel:+918610713197">+91 86107 13197</a>
+            </li>
+            <li>
+              <a
+                href="https://wa.me/918610713197?text=Hi%20Elevensquare%2C%20I%27m%20interested%20in%20your%20products"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--color-whatsapp)' }}
+              >
+                Chat on WhatsApp
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
-      <div className="container" style={{ borderTop: '1px solid rgba(255,255,255,0.05)', marginTop: '4rem', paddingTop: '2rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: '0.875rem' }}>
+
+      <div className="footer-bottom">
         © {new Date().getFullYear()} Elevensquare Infotech Private Limited. All rights reserved.
       </div>
     </footer>

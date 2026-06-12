@@ -1,269 +1,281 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import WhatsAppFloat from '../components/WhatsAppFloat';
+import useReveal from '../hooks/useReveal';
+import mesDashboard from '../assets/mes_dashboard_hero.png';
+import mesInventory from '../assets/mes_inventory_view.png';
+
+const problems = [
+  {
+    icon: '⏱️',
+    title: 'Invisible Downtime',
+    desc: 'Machines sit idle 20–40 minutes a shift and nobody notices until the monthly report. That lost time is your profit margin, gone quietly.',
+  },
+  {
+    icon: '🎲',
+    title: 'Guesswork Planning',
+    desc: 'Production plans built on gut feel, WhatsApp updates, and day-old Excel. Delays are discovered too late to do anything about them.',
+  },
+  {
+    icon: '❌',
+    title: 'Rework & Rejection',
+    desc: 'Quality issues get caught at dispatch instead of at the source. Every rejected batch burns raw material, labour, and delivery penalties.',
+  },
+];
+
+const features = [
+  {
+    icon: '📡',
+    title: 'Live Production Tracking',
+    desc: 'Every machine, job, and operator on one live dashboard. See exactly what each line is running, what\'s queued, and what\'s stuck — in real time, not at end of shift.',
+  },
+  {
+    icon: '📉',
+    title: 'OEE & Downtime Analytics',
+    desc: 'OEE calculated automatically per machine, line, and shift. Operators log downtime reasons in one tap, so you know not just how much time was lost — but why.',
+  },
+  {
+    icon: '🛡️',
+    title: 'Quality & Rejection Control',
+    desc: 'Rejects logged at the source with reason codes. Scrap and rework trends by product, machine, and operator — so quality issues get fixed where they start.',
+  },
+  {
+    icon: '🗓️',
+    title: 'Planning & Scheduling',
+    desc: 'Digital work orders with routing, job scheduling, and a live capacity view. Know what every line can take on before you commit a delivery date.',
+  },
+  {
+    icon: '📦',
+    title: 'Inventory & Dispatch',
+    desc: 'Raw material, work-in-progress, and finished goods tracked across locations, with restock alerts and dispatch workflows tied to your orders.',
+  },
+  {
+    icon: '🤖',
+    title: 'AI Alerts & Auto Reports',
+    desc: 'The AI layer flags lines at risk of breaking SLA, detects anomalies in output and quality, and sends automatic shift summaries to WhatsApp and email.',
+  },
+];
+
+const audiences = [
+  {
+    title: 'Owners & Directors',
+    desc: 'A truthful, live picture of capacity, utilization, and losses — without waiting for someone to compile a report.',
+  },
+  {
+    title: 'Production Heads',
+    desc: 'Plan-versus-actual for every order, bottleneck visibility, and the data to commit delivery dates with confidence.',
+  },
+  {
+    title: 'Supervisors',
+    desc: 'A shift dashboard that flags problems as they happen, so issues are handled before the shift ends — not after.',
+  },
+  {
+    title: 'Quality Teams',
+    desc: 'Rejection and rework analytics by source, with trends that show exactly where to focus improvement efforts.',
+  },
+];
+
+const rollout = [
+  { num: '01', title: 'Audit & Configure', desc: 'We walk your floor (or review remotely), map your products, machines, and shifts, and configure MES Pro to match.' },
+  { num: '02', title: 'Pilot Line Live', desc: 'One line goes live first. No rip-and-replace — MES Pro works with your existing machines, ERP, and operators.' },
+  { num: '03', title: 'Train & Roll Out', desc: 'Role-based training for operators, supervisors, and managers, then a phased rollout line by line.' },
+  { num: '04', title: 'Tune & Support', desc: 'We tune the AI against your real production data and stay on as your support partner. You own your data.' },
+];
+
+const stats = [
+  { value: '15–30%', label: 'hidden capacity typically recovered' },
+  { value: '+22%', label: 'OEE lift within 90 days' },
+  { value: '−30%', label: 'unplanned downtime' },
+  { value: '4–6 wks', label: 'from kickoff to live pilot line' },
+];
 
 const MESPro = () => {
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { 
-        if (entry.isIntersecting) entry.target.classList.add('active'); 
-      });
-    }, { threshold: 0.15 });
-    const els = document.querySelectorAll('.reveal');
-    els.forEach((el) => observer.observe(el));
-    return () => els.forEach((el) => observer.unobserve(el));
-  }, []);
+  useReveal();
 
   return (
-    <>
-      <style>
-        {`
-          .split-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-          }
-          @media (max-width: 900px) {
-            .split-grid {
-              grid-template-columns: 1fr;
-              gap: 2.5rem;
-            }
-            .stack-order-1 { order: 1; }
-            .stack-order-2 { order: 2; }
-          }
-        `}
-      </style>
+    <div style={{ backgroundColor: 'var(--color-bg)', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Navbar />
 
-      <div style={{ backgroundColor: '#09090b', color: '#f8fafc', overflowX: 'hidden', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-        <Navbar />
-
-        <main style={{ flex: 1, paddingTop: '120px' }}>
-          
-          {/* ─── Hero Section (Massive Typography) ─── */}
-          <section style={{
-            minHeight: '70vh',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'relative',
-            padding: '4rem 1rem 0'
-          }}>
-            {/* Subtle background glow */}
-            <div style={{
-              position: 'absolute',
-              top: '40%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: '80vw',
-              height: '50vw',
-              background: 'radial-gradient(circle, rgba(0, 112, 243, 0.15) 0%, transparent 60%)',
-              filter: 'blur(100px)',
-              pointerEvents: 'none',
-              zIndex: 0
-            }} />
-
-            <div className="container reveal" style={{ position: 'relative', zIndex: 1, textAlign: 'center', width: '100%' }}>
-              <h1 style={{
-                fontSize: 'clamp(3rem, 10vw, 10rem)',
-                fontWeight: 800,
-                lineHeight: 0.9,
-                letterSpacing: '-0.04em',
-                textTransform: 'uppercase',
-                color: '#fff',
-                margin: '0 auto'
-              }}>
-                <span className="reveal reveal-delay-1" style={{ display: 'block' }}>A COMPLETELY</span>
-                <span className="reveal reveal-delay-2" style={{ display: 'block' }}>REIMAGINED</span>
-                <span className="reveal reveal-delay-3" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2vw' }}>
-                  <span style={{ 
-                    display: 'inline-block', 
-                    width: 'clamp(60px, 15vw, 160px)', 
-                    height: 'clamp(40px, 10vw, 100px)', 
-                    background: 'linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.3))', 
-                    backdropFilter: 'blur(10px)',
-                    border: '1px solid rgba(255,255,255,0.2)',
-                    borderRadius: '100px',
-                    verticalAlign: 'middle',
-                    boxShadow: '0 10px 30px rgba(0, 112, 243, 0.2)'
-                  }} />
-                  MES
-                </span>
-              </h1>
+      <main style={{ flex: 1 }}>
+        {/* ── Hero ── */}
+        <section className="page-hero text-center">
+          <div className="hero-glow"></div>
+          <div className="container animate-fade-up" style={{ position: 'relative', zIndex: 1, maxWidth: '900px' }}>
+            <span className="tag tag-blue">Product — Manufacturing Execution System</span>
+            <h1>
+              MES Pro<span className="text-accent">.</span> Your entire factory, one live screen.
+            </h1>
+            <p className="section-sub" style={{ margin: '0 auto 2.5rem' }}>
+              MES Pro tracks every machine, order, operator, and reject on your shop
+              floor in real time — then adds an AI layer that flags problems before they
+              cost you money. Built for Indian manufacturers, deployed without
+              disrupting how your team already works.
+            </p>
+            <div className="flex justify-center gap-sm flex-wrap">
+              <Link to="/contact" className="btn btn-blue">Request a Demo →</Link>
+              <a
+                href="https://wa.me/918610713197?text=Hi%20Elevensquare%2C%20I%27d%20like%20a%20demo%20of%20MES%20Pro"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp"
+              >
+                WhatsApp Us
+              </a>
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* ─── Description Section ─── */}
-          <section className="reveal" style={{ padding: '6rem 1rem 8rem', textAlign: 'center' }}>
-            <div className="container" style={{ maxWidth: '900px', margin: '0 auto' }}>
-              <p style={{
-                fontSize: 'clamp(1.1rem, 2.5vw, 1.8rem)',
-                lineHeight: 1.6,
-                color: '#d4d4d8',
-                fontWeight: 400,
-                marginBottom: '3.5rem'
-              }}>
-                MES Pro is built from the ground up to handle complex manufacturing arrangements, multi-entity operations, and global scale—whether you're managing raw inventory, project-based production, multi-party suppliers, or full-scale dispatch. Unlike legacy systems or patchwork solutions, MES Pro consolidates disconnected floor and operations systems into one platform.
-              </p>
-              
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '2rem', flexWrap: 'wrap' }}>
-                <a href="#demo" style={{
-                  backgroundColor: '#0070f3',
-                  color: '#fff',
-                  padding: '1rem 2.5rem',
-                  borderRadius: '100px',
-                  fontWeight: 600,
-                  fontSize: '1.1rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  transition: 'all 0.2s',
-                  border: 'none',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(0, 112, 243, 0.4)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
-                >
-                  Try MES Pro <span style={{ fontSize: '1.2rem' }}>→</span>
-                </a>
-                <a href="#features" style={{
-                  color: '#fff',
-                  fontWeight: 600,
-                  fontSize: '1.1rem',
-                  textDecoration: 'underline',
-                  textUnderlineOffset: '6px',
-                  transition: 'color 0.2s'
-                }}
-                onMouseEnter={e => e.currentTarget.style.color = '#0070f3'}
-                onMouseLeave={e => e.currentTarget.style.color = '#fff'}
-                >
-                  About
-                </a>
-              </div>
+        {/* ── Dashboard showcase ── */}
+        <section className="reveal" style={{ padding: '2rem 0 5rem' }}>
+          <div className="container" style={{ maxWidth: '1100px' }}>
+            <div className="img-frame">
+              <img src={mesDashboard} alt="MES Pro live production dashboard" />
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* ─── Transition Section ─── */}
-          <section id="features" className="reveal" style={{ 
-            padding: '8rem 1rem', 
-            backgroundColor: '#050505', 
-            borderTop: '1px solid rgba(255,255,255,0.05)', 
-            borderBottom: '1px solid rgba(255,255,255,0.05)' 
-          }}>
-            <div className="container" style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-              <div style={{ display: 'inline-block', width: '2px', height: '60px', backgroundColor: '#0070f3', marginBottom: '2rem' }} />
-              <h2 style={{ fontSize: 'clamp(2rem, 4vw, 3.5rem)', fontWeight: 700, color: '#fff', marginBottom: '1.5rem', letterSpacing: '-0.02em', lineHeight: 1.1 }}>
-                Manufacturing command, fully centralized.
-              </h2>
-              <p style={{ fontSize: '1.25rem', color: '#a1a1aa', lineHeight: 1.6 }}>
-                Experience the fastest way to orchestrate thousands of manufacturing jobs simultaneously. Unifying your floor teams, suppliers, and sales pipelines without the traditional ERP bottlenecks.
+        {/* ── Problems it solves ── */}
+        <section className="section section-alt">
+          <div className="container">
+            <div className="section-head text-center reveal">
+              <span className="eyebrow">The Problem</span>
+              <h2 className="section-title">Where factories quietly lose money</h2>
+              <p className="section-sub">
+                Most manufacturers lose 15–30% of their capacity to problems they can't
+                see. MES Pro is built to make those losses visible — and fixable.
               </p>
             </div>
-          </section>
+            <div className="grid grid-cols-3 gap-md">
+              {problems.map((p, i) => (
+                <div key={p.title} className={`card reveal reveal-delay-${(i % 3) + 1}`}>
+                  <div className="card-icon" aria-hidden="true">{p.icon}</div>
+                  <h3 style={{ fontSize: '1.3rem' }}>{p.title}</h3>
+                  <p>{p.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-          {/* ─── Feature Split Cards ─── */}
-          <section style={{ padding: '8rem 0' }}>
-            
-            {/* Feature 1 */}
-            <div className="container reveal split-grid" style={{ maxWidth: '1200px', margin: '0 auto 10rem' }}>
-              <div className="stack-order-1" style={{ maxWidth: '500px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
-                  <span style={{ color: '#ef4444', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '2px' }}>▲ 01</span>
+        {/* ── Features ── */}
+        <section className="section">
+          <div className="container">
+            <div className="section-head text-center reveal">
+              <span className="eyebrow">What You Get</span>
+              <h2 className="section-title">Everything inside MES Pro</h2>
+              <p className="section-sub">
+                Six core capabilities that cover the full production cycle — from the
+                moment an order lands to the moment it ships.
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-md">
+              {features.map((f, i) => (
+                <div key={f.title} className={`card reveal reveal-delay-${(i % 3) + 1}`}>
+                  <div className="card-icon" aria-hidden="true">{f.icon}</div>
+                  <h3 style={{ fontSize: '1.25rem' }}>{f.title}</h3>
+                  <p style={{ fontSize: '0.97rem' }}>{f.desc}</p>
                 </div>
-                <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 800, color: '#fff', letterSpacing: '-0.03em', marginBottom: '1.5rem', lineHeight: 1.1 }}>
-                  Order to Output
-                </h2>
-                <p style={{ fontSize: '1.2rem', color: '#a1a1aa', lineHeight: 1.6, marginBottom: '2.5rem' }}>
-                  Handle complex production arrangements—dynamic Bill of Materials, job scheduling, capacity planning, multiple factory routing, and custom fabrication terms—all in one visual workspace.
-                </p>
-                <a href="#demo" style={{
-                  backgroundColor: '#ef4444',
-                  color: '#fff',
-                  padding: '0.9rem 2.2rem',
-                  borderRadius: '100px',
-                  fontWeight: 600,
-                  fontSize: '1rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  transition: 'all 0.2s',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(239, 68, 68, 0.4)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = 'none'; }}
-                >
-                  Learn More <span>→</span>
-                </a>
-              </div>
-              
-              <div className="reveal reveal-delay-2 stack-order-2" style={{
-                borderRadius: '24px',
-                padding: '20px',
-                background: 'linear-gradient(145deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.01) 100%)',
-                position: 'relative'
-              }}>
-                <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.05)', boxShadow: '0 30px 60px rgba(0,0,0,0.5)' }}>
-                  <img src="/src/assets/mes_dashboard_hero.png" alt="MES Dashboard Interface" style={{ width: '100%', display: 'block' }} />
-                </div>
-                {/* Backlight */}
-                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '70%', height: '70%', background: '#ef4444', filter: 'blur(120px)', opacity: 0.15, zIndex: -1 }} />
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Inventory split ── */}
+        <section className="section section-alt">
+          <div className="container split-grid">
+            <div className="reveal order-first">
+              <div className="img-frame">
+                <img src={mesInventory} alt="MES Pro inventory and operations view" />
               </div>
             </div>
+            <div className="reveal reveal-delay-1">
+              <span className="eyebrow">Inventory In Focus</span>
+              <h2 className="section-title">Stock you can trust, without stock-taking marathons.</h2>
+              <p className="section-sub" style={{ marginBottom: '1.75rem' }}>
+                Because inventory moves with production in MES Pro, your stock numbers
+                update as work happens — not when someone remembers to update a sheet.
+              </p>
+              <ul className="check-list blue">
+                <li>Raw material, WIP &amp; finished goods across multiple locations</li>
+                <li>Automatic consumption against work orders</li>
+                <li>Predictive restock alerts before material runs out</li>
+                <li>Dispatch records tied to orders and invoicing</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-            {/* Feature 2 (Reversed) */}
-            <div className="container reveal split-grid" style={{ maxWidth: '1200px', margin: '0 auto' }}>
-              
-              <div className="reveal reveal-delay-2 stack-order-2" style={{
-                borderRadius: '24px',
-                padding: '20px',
-                background: 'linear-gradient(145deg, rgba(56, 189, 248, 0.1) 0%, rgba(56, 189, 248, 0.01) 100%)',
-                position: 'relative'
-              }}>
-                <div style={{ borderRadius: '16px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.05)', boxShadow: '0 30px 60px rgba(0,0,0,0.5)' }}>
-                  <img src="/src/assets/mes_inventory_view.png" alt="Inventory and Operations" style={{ width: '100%', display: 'block', filter: 'brightness(1.1)' }} />
+        {/* ── Who it's for ── */}
+        <section className="section">
+          <div className="container">
+            <div className="section-head text-center reveal">
+              <span className="eyebrow">Who Uses It</span>
+              <h2 className="section-title">One system, a clear view for every role</h2>
+            </div>
+            <div className="grid grid-cols-4 gap-sm">
+              {audiences.map((a, i) => (
+                <div key={a.title} className={`card reveal reveal-delay-${(i % 3) + 1}`} style={{ padding: '1.75rem' }}>
+                  <h4 style={{ fontSize: '1.1rem' }}>{a.title}</h4>
+                  <p style={{ fontSize: '0.95rem' }}>{a.desc}</p>
                 </div>
-                <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '70%', height: '70%', background: '#38bdf8', filter: 'blur(120px)', opacity: 0.15, zIndex: -1 }} />
-              </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-              <div className="stack-order-1" style={{ maxWidth: '500px', margin: '0 0 0 auto' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1.5rem' }}>
-                  <span style={{ color: '#38bdf8', fontSize: '0.9rem', fontWeight: 700, letterSpacing: '2px' }}>▲ 02</span>
+        {/* ── Rollout ── */}
+        <section className="section section-alt">
+          <div className="container">
+            <div className="section-head text-center reveal">
+              <span className="eyebrow">Implementation</span>
+              <h2 className="section-title">Live on your floor in 4–6 weeks</h2>
+              <p className="section-sub">
+                No rip-and-replace, no production stoppage. We start small, prove it on
+                one line, and scale from there.
+              </p>
+            </div>
+            <div className="grid grid-cols-4 gap-sm">
+              {rollout.map((step, i) => (
+                <div key={step.num} className={`step-card reveal reveal-delay-${(i % 3) + 1}`}>
+                  <span className="step-num">{step.num}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
                 </div>
-                <h2 style={{ fontSize: 'clamp(2.5rem, 5vw, 3.5rem)', fontWeight: 800, color: '#fff', letterSpacing: '-0.03em', marginBottom: '1.5rem', lineHeight: 1.1 }}>
-                  Live Inventory
-                </h2>
-                <p style={{ fontSize: '1.2rem', color: '#a1a1aa', lineHeight: 1.6, marginBottom: '2.5rem' }}>
-                  Track raw materials, machine maintenance parts, and finished goods across multiple warehouse locations. Leverage predictive restock alerts and zero-downtime auditing.
-                </p>
-                <a href="#demo" style={{
-                  backgroundColor: '#38bdf8',
-                  color: '#fff',
-                  padding: '0.9rem 2.2rem',
-                  borderRadius: '100px',
-                  fontWeight: 600,
-                  fontSize: '1rem',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem',
-                  transition: 'all 0.2s',
-                }}
-                onMouseEnter={e => { e.currentTarget.style.transform = 'scale(1.05)'; e.currentTarget.style.boxShadow = '0 10px 25px rgba(56, 189, 248, 0.4)'; }}
-                onMouseLeave={e => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = 'none'; }}
-                >
-                  Learn More <span>→</span>
-                </a>
-              </div>
-              
+              ))}
             </div>
 
-          </section>
-        </main>
+            <div className="grid grid-cols-4 gap-sm reveal" style={{ marginTop: '3.5rem' }}>
+              {stats.map((s) => (
+                <div key={s.label} className="stat-card">
+                  <div className="stat-value text-accent">{s.value}</div>
+                  <div className="stat-label">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <Footer />
-      </div>
-    </>
+        {/* ── Final CTA ── */}
+        <section className="section text-center">
+          <div className="container reveal" style={{ maxWidth: '700px' }}>
+            <h2 className="section-title">See MES Pro on your own production data.</h2>
+            <p className="section-sub" style={{ margin: '0 auto 2.5rem' }}>
+              Book a free demo and we'll show you exactly how MES Pro would look running
+              your lines, your orders, and your shifts.
+            </p>
+            <div className="flex justify-center gap-sm flex-wrap">
+              <Link to="/contact" className="btn btn-blue">Request a Demo →</Link>
+              <Link to="/products/arc-pro" className="btn btn-outline">Looking for ARC Pro?</Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+      <WhatsAppFloat />
+    </div>
   );
 };
 
